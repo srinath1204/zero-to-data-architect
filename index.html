@@ -203,13 +203,95 @@ pre{max-width:100%;background:var(--code-bg);color:#d7e3f2;padding:16px;overflow
 /* bottom nav */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom .inner{max-width:880px;margin:0 auto;display:flex}
-nav.bottom button{flex:1;padding:9px 4px 8px;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.bottom button{flex:1;padding:9px 2px 8px;font-size:10.5px;white-space:nowrap;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.bottom button .ic{font-size:19px;line-height:1}
 nav.bottom button.on{color:var(--gold)}
 footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;line-height:1.7}
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--teal);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
 .toast.show{opacity:1}
+
+/* ---- visual learning ---- */
+.viz{background:linear-gradient(160deg,var(--surface3),var(--surface));border:1px solid var(--gold);border-radius:18px;padding:14px;margin-top:16px;max-width:100%;overflow:hidden}
+.viz-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.viz-head b{font-size:15.5px;flex:1;min-width:140px}
+.viz-badge{background:var(--gold);color:#1a1405;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.viz-badge.soft{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.viz-svg{width:100%;height:auto;display:block}
+.viz-cap{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:11px 14px;margin-top:4px}
+.viz-stepnum{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--gold)}
+.viz-captext{font-size:16px;font-weight:600;margin-top:2px}
+.viz-captang{color:var(--teal);font-size:14px;margin-top:3px}
+.viz-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
+.viz-btn{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.viz-btn.primary{background:linear-gradient(135deg,var(--gold),#c98f2e);color:#1a1405;border-color:var(--gold)}
+.viz-btn.listen{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.viz-dots{margin-left:auto;display:flex;gap:5px}
+.viz-dots i{width:8px;height:8px;border-radius:50%;background:var(--surface3);border:1px solid var(--border)}
+.viz-dots i.on{background:var(--gold);border-color:var(--gold)}
+.vz-el{opacity:.16;transition:opacity .55s ease}
+.vz-el.on{opacity:1}
+.vz-box{fill:var(--surface2);stroke:var(--border);stroke-width:1.6}
+.vz-el.on .vz-box{stroke:var(--teal)}
+g.gold .vz-box,rect.vz-box.gold{fill:var(--gold-soft);stroke:var(--gold)}
+g.teal .vz-box{fill:var(--teal-soft);stroke:var(--teal)}
+.vz-circ{fill:var(--surface2);stroke:var(--border);stroke-width:1.6}
+.vz-el.on .vz-circ{stroke:var(--teal)}
+g.gold .vz-circ,.vz-circ.gold{fill:var(--gold-soft);stroke:var(--gold)}
+.vz-head{fill:var(--surface3);stroke:var(--border)}
+.vz-head.hl{fill:var(--gold-soft);stroke:var(--gold)}
+.vz-cell{fill:var(--surface2);stroke:var(--border)}
+.vz-cell.hl{fill:var(--gold-soft);stroke:var(--gold)}
+.vz-t{fill:var(--text);font-size:12.5px;font-weight:700;font-family:inherit}
+.vz-t.sm{font-size:11px}
+.vz-t.muted{fill:var(--muted);font-weight:600}
+.vz-t.gold-t,.gold-t{fill:var(--gold)}
+.vz-arr{stroke:var(--teal);stroke-width:2.4;fill:none}
+.vz-arrowhead{fill:var(--teal)}
+.vz-packet{fill:var(--gold);stroke:#1a1405;stroke-width:1.5;transition:transform .6s ease}
+.vz-dot{fill:var(--teal)}
+.vz-pipe{fill:var(--surface2);stroke:var(--teal);stroke-width:1.6}
+.vz-bar{fill:var(--teal);opacity:.85}
+.vz-bar.gold{fill:var(--gold)}
+.vz-grow{transform-origin:left center}
+.vz-log{fill:var(--gold-soft);stroke:var(--gold)}
+.vz-door{fill:var(--surface3);stroke:var(--gold);stroke-width:1.8}
+.vz-belt{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.vz-wheel{fill:var(--surface3);stroke:var(--muted);stroke-width:2}
+.vz-x{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.vz-shield{fill:var(--teal-soft);stroke:var(--teal);stroke-width:2.2}
+.vz-shield-in{stroke:var(--gold);stroke-width:1.8}
+.vz-tri{fill:var(--surface2);stroke:var(--gold);stroke-width:2}
+.vz-line{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+.vz-line.light{stroke:#bcd6f5;stroke-width:2.4}
+.vz-body{fill:var(--surface3);stroke:var(--border)}
+.vz-water{fill:var(--teal);opacity:.55}
+.vz-steam{stroke:var(--muted);stroke-width:2.4;stroke-linecap:round}
+.vz-blueprint{fill:#1d3a5f;stroke:#3d6391}
+.vz-light.red{fill:#e05a4e}.vz-light.amber{fill:#e0aa4e}.vz-light.green{fill:#58b368}
+.analogy{display:flex;gap:14px;background:var(--surface);border:1px solid var(--teal);border-radius:18px;padding:14px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.analogy-art{flex:1 1 170px;max-width:220px}
+.analogy-svg{width:100%;height:auto;display:block}
+.analogy-svg .vz-circ,.analogy-svg .vz-box{stroke:var(--teal);stroke-width:2}
+.analogy-svg .vz-cell{stroke:var(--muted)}
+.analogy-svg .vz-cell.hl{stroke:var(--gold)}
+.analogy-txt{flex:2 1 200px;min-width:190px}
+.analogy-txt h3{font-size:16px;margin:7px 0 4px}
+.analogy-txt p{font-size:14.5px;color:var(--muted)}
+.analogy-txt p.tang{color:var(--teal);margin-top:5px}
+.listen-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.listen-big{flex:1;min-width:170px;justify-content:center;background:linear-gradient(135deg,var(--teal),#1f9c8f);color:#04211d;border:none;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:9px}
+.see-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.see-toggle span{font-size:13px;color:var(--muted);font-weight:700}
+.see-toggle .viz-btn.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.speaking{background:var(--gold-soft)!important;border-radius:8px;box-shadow:0 0 0 2px var(--gold)}
+.voice-bar{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;max-width:860px;margin:0 auto;background:var(--surface3);border:1px solid var(--teal);border-radius:16px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.voice-bar .vb-label{display:flex;align-items:center;gap:7px;color:var(--teal);font-size:13.5px;flex:1;min-width:130px}
+.ask-viz{margin:4px 0 12px}
+.gallery-card{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.vz-el,.vz-packet{transition:none}}
+@media(max-width:480px){.analogy-art{flex-basis:170px;max-width:220px}.viz-captext{font-size:15px}}
+
 @media(max-width:480px){.hero h1{font-size:24px}.htitle span{display:none}.hbtn{padding:7px 9px;font-size:12px}}
 </style>
 </head>
@@ -229,11 +311,16 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
   <section class="hero">
    <div class="kicker">Zero knowledge → Data Architect</div>
    <h1>How data comes, how it is stored, how it is architected.</h1>
-   <p>One guided path: business event → data gathering → storage → organisation → indexing → pipelines → governance → cloud architecture → real design capstones. Then the <b>Architect Level</b> track: distributed systems, storage engines, lakehouse &amp; streaming, trade-off decisions, and hard design capstones. Simple English, real business examples, quizzes in every lesson.</p>
+   <p>One guided path: business event → data gathering → storage → organisation → indexing → pipelines → governance → cloud architecture → real design capstones. Then the <b>Architect Level</b> track: distributed systems, storage engines, lakehouse &amp; streaming, trade-off decisions, and hard design capstones. Simple English, <b>animated visual in every lesson</b>, voice narration, real business examples, quizzes in every lesson. See first, then read.</p>
    <p class="tang" data-tang>Zero-la irundhu start pannunga. Ovvoru lesson-um mudichitu quiz answer pannunga — kadaisila architect maadhiri yosikka varum.</p>
    <div class="hero-actions">
     <button class="btn" id="continueBtn" onclick="continueLearning()">Start Module 1 →</button>
-    <button class="btn teal" onclick="showView('ask')">Ask the Architect</button>
+    <button class="btn teal" onclick="showView('visuals')">▶ Watch the concepts</button>
+    <button class="btn ghost" onclick="showView('ask')">Ask the Architect</button>
+   </div>
+   <div class="see-toggle"><span>Lesson order:</span>
+    <button class="viz-btn" id="seeVisualBtn" onclick="setVisualFirst(true)">▶ Visual first</button>
+    <button class="viz-btn" id="seeTextBtn" onclick="setVisualFirst(false)">Text first</button>
    </div>
   </section>
 
@@ -266,7 +353,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
   <div id="moduleList"></div>
 
   <footer>
-   Zero to Data Architect · v1.1.0 · 80 lessons · 20 modules<br>
+   Zero to Data Architect · v1.2.0 · 80 lessons · 20 modules · animated visual in every lesson<br>
    Progress and chat are saved on this device only — no account, no sync.<br>
    iPhone: Safari → Share → Add to Home Screen to install.
   </footer>
@@ -274,6 +361,13 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
 
  <!-- LESSON -->
  <main id="view-lesson" class="hidden"><div id="lessonBox"></div></main>
+
+ <!-- VISUALS GALLERY -->
+ <main id="view-visuals" class="hidden">
+  <h2 class="section-title" style="margin-top:20px">Watch the concepts</h2>
+  <p class="section-sub">20 animated scenarios — one per module. Press Play and watch, tap Next step to go slowly, or tap Listen and hear it explained. Every lesson also has its own animated visual.</p>
+  <div id="galleryList"></div>
+ </main>
 
  <!-- ASK -->
  <main id="view-ask" class="hidden">
@@ -308,6 +402,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
 
 <nav class="bottom"><div class="inner">
  <button id="nav-home" class="on" onclick="showView('home')"><span class="ic">◈</span>Path</button>
+ <button id="nav-visuals" onclick="showView('visuals')"><span class="ic">▶</span>Visuals</button>
  <button id="nav-ask" onclick="showView('ask')"><span class="ic">✦</span>Ask Architect</button>
  <button id="nav-check" onclick="showView('check')"><span class="ic">✓</span>Checklists</button>
  <button onclick="focusSearch()"><span class="ic">⌕</span>Search</button>
@@ -322,6 +417,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
 <script src="content-e.js"></script>
 <script src="agent-kb.js"></script>
 <script src="agent-kb-adv.js"></script>
+<script src="visuals.js"></script>
 <script>
 "use strict";
 const MODULES=[...(window.CONTENT_A||[]),...(window.CONTENT_B||[]),...(window.CONTENT_C||[]),...(window.CONTENT_D||[]),...(window.CONTENT_E||[])].sort((a,b)=>a.num-b.num);
@@ -335,6 +431,7 @@ try{S=JSON.parse(localStorage.getItem("zda_v1")||"{}")}catch(e){S={}}
 S.done=S.done||{};S.quiz=S.quiz||{};S.checks=S.checks||{};S.chat=S.chat||[];
 if(S.tanglish===undefined)S.tanglish=true;
 S.theme=S.theme||"system";
+if(S.visualFirst===undefined)S.visualFirst=true;
 function save(){try{localStorage.setItem("zda_v1",JSON.stringify(S))}catch(e){}}
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 
@@ -355,14 +452,23 @@ function applyTanglish(){
  document.querySelectorAll("[data-tang]").forEach(e=>e.style.display=S.tanglish?"":"none");
 }
 function toggleTanglish(){S.tanglish=!S.tanglish;save();applyTanglish();if(currentLesson)openLesson(currentLesson,false)}
+function applyVisualFirst(){
+ const a=$("seeVisualBtn"),b=$("seeTextBtn");
+ if(a)a.classList.toggle("on",!!S.visualFirst);
+ if(b)b.classList.toggle("on",!S.visualFirst);
+}
+function setVisualFirst(v){S.visualFirst=!!v;save();applyVisualFirst();toast(v?"Visual first — see, then read":"Text first")}
 
 /* ---------- views ---------- */
 let currentView="home",currentLesson=null;
 function showView(v){
  currentView=v;
- ["home","lesson","ask","check"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
+ if(window.ZDA_VIZ)ZDA_VIZ.stopAll();
+ if(window.ZDA_VOICE)ZDA_VOICE.stop();
+ ["home","lesson","ask","check","visuals"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
  $("askBar").classList.toggle("hidden",v!=="ask");
- ["home","ask","check"].forEach(x=>$("nav-"+x).classList.toggle("on",x===v||(v==="lesson"&&x==="home")));
+ ["home","ask","check","visuals"].forEach(x=>$("nav-"+x).classList.toggle("on",x===v||(v==="lesson"&&x==="home")));
+ if(window.ZDA_VIZ)ZDA_VIZ.init($("view-"+v));
  window.scrollTo({top:0});
  if(v==="ask")setTimeout(()=>$("askInput").focus(),80);
 }
@@ -397,7 +503,7 @@ function renderProgress(){
  $("ringArc").style.strokeDashoffset=(163.4*(1-pct/100)).toFixed(1);
  $("progBar").style.width=pct+"%";
  $("progTitle").textContent=done===0?"Your path — start Module 1":(done===total?"Path complete — architect thinking unlocked":"Keep going — "+done+" of "+total+" lessons done");
- $("progMeta").textContent=total+" lessons · "+MODULES.length+" modules"+(qs.t?(" · quiz "+qs.c+"/"+qs.t+" correct"):" · quiz in every lesson");
+ $("progMeta").textContent=total+" lessons · "+MODULES.length+" modules · animated visual in every lesson"+(qs.t?(" · quiz "+qs.c+"/"+qs.t+" correct"):" · quiz in every lesson");
  const next=ALL_LESSONS.find(x=>!S.done[x.l.id]);
  $("continueBtn").textContent=done===0?"Start Module 1 →":(next?("Continue: "+next.l.title+" →"):"Revise from Module 1 →");
 }
@@ -417,7 +523,9 @@ function renderModules(){
     <span class="mt"><b>${esc(m.title)}${adv?'<span class="badge">Architect Level</span>':""}</b><span>${esc(m.tagline)}</span></span>
     <span class="mod-prog">${done}/${m.lessons.length} ${done===m.lessons.length?"✓":""}</span>
    </button>
-   <div class="mod-body">${m.lessons.map(l=>`
+   <div class="mod-body">
+    ${window.ZDA_VIZ?ZDA_VIZ.scenarioHTML(m.id,m.title)+ZDA_VIZ.analogyHTML(m.id):""}
+    ${m.lessons.map(l=>`
     <button class="lesson-row${S.done[l.id]?" done":""}" onclick="openLesson('${l.id}')">
      <span class="tick">✓</span>
      <span class="lt"><b>${esc(l.title)}</b><span>${esc(l.goal)}</span></span>
@@ -473,7 +581,14 @@ function openLesson(id,scroll=true){
   <h1>${esc(l.title)}</h1>
   <div class="goal"><b>Goal:</b> ${esc(l.goal)}</div>
   ${S.tanglish&&l.tanglish?`<div class="tang-note"><b>Tanglish-la:</b> ${esc(l.tanglish)}</div>`:""}
+  <div class="listen-row">
+   <button class="listen-big" onclick="ZDA_VOICE.listenLesson()">${window.ZDA_speakerSVG?ZDA_speakerSVG():""} Listen to this lesson</button>
+   <button class="viz-btn" onclick="setVisualFirst(!S.visualFirst);openLesson('${l.id}',false)">${S.visualFirst?"Text first":"▶ Visual first"}</button>
+  </div>
+  ${S.visualFirst&&window.ZDA_VIZ?ZDA_VIZ.lessonHTML(l.id,"See it first"):""}
+  ${m.lessons[0]&&m.lessons[0].id===l.id&&window.ZDA_VIZ?ZDA_VIZ.analogyHTML(m.id):""}
   <div class="body">${bodyHTML(l.body)}</div>
+  ${!S.visualFirst&&window.ZDA_VIZ?ZDA_VIZ.lessonHTML(l.id,"See it"):""}
   ${tableHTML(l.table)}
   ${codeHTML(l.code,"SQL EXAMPLE")}
   ${l.example?`<div class="card example"><h3>Real example</h3><p>${esc(l.example)}</p></div>`:""}
@@ -487,6 +602,8 @@ function openLesson(id,scroll=true){
   </div>
  </div>`;
  showView("lesson");
+ if(window.ZDA_VIZ)ZDA_VIZ.init($("lessonBox"));
+ applyTanglish();
 }
 function quizHTML(l,q,qi){
  const key=l.id+"-"+qi,saved=S.quiz[key];
@@ -508,6 +625,18 @@ function answerQuiz(lid,qi,picked){
 function toggleDone(id){
  if(S.done[id])delete S.done[id];else{S.done[id]=Date.now();toast("Lesson complete ✓")}
  save();renderProgress();renderModules();openLesson(id,false);
+}
+
+/* ---------- visuals gallery ---------- */
+function renderGallery(){
+ $("galleryList").innerHTML=MODULES.map(m=>`
+  <div class="gallery-card">
+   <h2 class="section-title" style="font-size:17px;margin-top:22px">Module ${m.num} · ${esc(m.title)}${m.num>=16?'<span class="badge">Architect Level</span>':""}</h2>
+   ${window.ZDA_VIZ?ZDA_VIZ.scenarioHTML(m.id,m.title)+ZDA_VIZ.analogyHTML(m.id):""}
+   <div class="lesson-nav"><button class="btn teal" onclick="openLesson('${m.lessons[0].id}')">Start Module ${m.num} lessons →</button></div>
+  </div>`).join("");
+ if(window.ZDA_VIZ)ZDA_VIZ.init($("galleryList"));
+ applyTanglish();
 }
 
 /* ---------- checklists ---------- */
@@ -590,10 +719,11 @@ function askText(q){
 function pushMsg(role,html,ans){
  const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;
  if(role==="agent"){
-  d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="copyAnswer(this)">Copy answer</button></div>
+  d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="ZDA_VOICE.listenAnswer(this)">▶ Listen to answer</button><button onclick="copyAnswer(this)">Copy answer</button></div>
    <div class="chips">${FOLLOWUPS.map(f=>`<button class="chip" onclick="askText('${f}')">${f}</button>`).join("")}</div>`);
  }
  $("chatBox").appendChild(d);
+ if(window.ZDA_VIZ)ZDA_VIZ.init(d);
  S.chat.push({role,html});if(S.chat.length>60)S.chat=S.chat.slice(-60);save();
  d.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -605,7 +735,7 @@ function clearChat(){S.chat=[];save();$("chatBox").innerHTML="";lastTopic=null;t
 function restoreChat(){
  S.chat.forEach(m=>{
   const d=document.createElement("div");d.className="msg "+m.role;d.innerHTML=m.html;
-  if(m.role==="agent")d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="copyAnswer(this)">Copy answer</button></div>`);
+  if(m.role==="agent")d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="ZDA_VOICE.listenAnswer(this)">▶ Listen to answer</button><button onclick="copyAnswer(this)">Copy answer</button></div>`);
   $("chatBox").appendChild(d);
  });
 }
@@ -615,7 +745,7 @@ function relHTML(lessons){
  return chips?`<h4>Read next in the path</h4><div class="rel">${chips}</div>`:"";
 }
 function topicHTML(t,angle){
- let h=`<h4>${esc(t.title)}</h4><p>${esc(t.simple)}</p>`;
+ let h=`<h4>${esc(t.title)}</h4>`+(window.ZDA_VIZ?ZDA_VIZ.topicHTML(t):"")+`<p>${esc(t.simple)}</p>`;
  if(S.tanglish&&t.tanglish)h+=`<p class="tang">${esc(t.tanglish)}</p>`;
  if(angle==="simple")return h+relHTML(t.lessons);
  if(angle==="sql")return h+(t.sql?codeHTML(t.sql,"SQL EXAMPLE"):`<p>No single SQL fits this topic — see the steps below.</p>`)+stepsHTML(t)+relHTML(t.lessons);
@@ -633,7 +763,7 @@ function stepsHTML(t){
  return (t.steps&&t.steps.length)?`<h4>Step by step — how it works</h4><ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"";
 }
 function scenarioHTML(s,angle){
- let h=`<h4>${esc(s.title)}</h4><p>${esc(s.simple)}</p>`;
+ let h=`<h4>${esc(s.title)}</h4>`+(window.ZDA_VIZ?ZDA_VIZ.topicHTML(s):"")+`<p>${esc(s.simple)}</p>`;
  if(S.tanglish&&s.tanglish)h+=`<p class="tang">${esc(s.tanglish)}</p>`;
  if(angle==="simple")return h+relHTML(s.lessons);
  if(angle==="sql")return h+(s.sql?codeHTML(s.sql,"SQL EXAMPLE"):"")+relHTML(s.lessons);
@@ -684,14 +814,16 @@ function answerQuestion(raw){
 }
 
 /* ---------- init ---------- */
-applyTheme();applyTanglish();renderFlow();renderModules();renderProgress();renderChecklists();renderStarters();restoreChat();
+applyTheme();applyTanglish();applyVisualFirst();renderFlow();renderModules();renderProgress();renderChecklists();renderStarters();renderGallery();restoreChat();
+if(window.ZDA_VIZ)ZDA_VIZ.init(document);applyTanglish();
 const firstOpen=MODULES.find(m=>m.lessons.some(l=>!S.done[l.id]))||MODULES[0];
 if(firstOpen&&$("mod-"+firstOpen.id))$("mod-"+firstOpen.id).classList.add("open");
 /* deep links: #ask, #check, #lesson=m6l1, #theme=light|dark */
 (function(){
  const h=location.hash.replace("#","");
  const t=h.match(/theme=(light|dark)/);if(t){S.theme=t[1];applyTheme()}
- if(h.includes("ask"))showView("ask");
+ if(h.includes("visuals"))showView("visuals");
+ else if(h.includes("ask"))showView("ask");
  else if(h.includes("check"))showView("check");
  const lm=h.match(/lesson=([a-z0-9]+)/);if(lm)openLesson(lm[1]);
  const am=h.match(/askq=([^&]+)/);if(am)setTimeout(()=>askText(decodeURIComponent(am[1])),300);
