@@ -102,6 +102,13 @@ html[data-theme="light"] .logo{background:linear-gradient(145deg,#24344d,#16202e
 .mod-head .mt b{font-size:16.5px;display:block;line-height:1.3}
 .mod-head .mt span{color:var(--muted);font-size:13px;display:block}
 .mod-prog{font-size:12px;color:var(--teal);font-weight:700;white-space:nowrap}
+.badge{display:inline-block;background:var(--gold);color:#1a1405;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.module.adv{border-color:var(--gold)}
+.mod-head .mt span.badge{display:inline-block;color:#1a1405;margin:4px 0 2px}
+.module.adv .mod-num{background:var(--gold);color:#1a1405}
+.track-head{margin:26px 0 14px;background:linear-gradient(150deg,var(--gold-soft),var(--surface));border:1px solid var(--gold);border-radius:18px;padding:16px 18px}
+.track-head h3{font-size:17px}
+.track-head p{color:var(--muted);font-size:13.5px;margin-top:3px}
 .mod-body{display:none;border-top:1px solid var(--border);padding:8px 10px 12px}
 .module.open .mod-body{display:block}
 .lesson-row{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 10px;border-radius:12px}
@@ -222,7 +229,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
   <section class="hero">
    <div class="kicker">Zero knowledge → Data Architect</div>
    <h1>How data comes, how it is stored, how it is architected.</h1>
-   <p>One guided path: business event → data gathering → storage → organisation → indexing → pipelines → governance → cloud architecture → real design capstones. Simple English, real business examples, quizzes in every lesson.</p>
+   <p>One guided path: business event → data gathering → storage → organisation → indexing → pipelines → governance → cloud architecture → real design capstones. Then the <b>Architect Level</b> track: distributed systems, storage engines, lakehouse &amp; streaming, trade-off decisions, and hard design capstones. Simple English, real business examples, quizzes in every lesson.</p>
    <p class="tang" data-tang>Zero-la irundhu start pannunga. Ovvoru lesson-um mudichitu quiz answer pannunga — kadaisila architect maadhiri yosikka varum.</p>
    <div class="hero-actions">
     <button class="btn" id="continueBtn" onclick="continueLearning()">Start Module 1 →</button>
@@ -254,12 +261,12 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
   </div>
   <div class="results" id="searchResults"></div>
 
-  <h2 class="section-title">15 modules, one path</h2>
-  <p class="section-sub">Go in order the first time. Later, jump to any module for revision.</p>
+  <h2 class="section-title">20 modules, one path</h2>
+  <p class="section-sub">Foundation (Modules 1–15) → Architect Level (Modules 16–20). Go in order the first time. Later, jump to any module for revision.</p>
   <div id="moduleList"></div>
 
   <footer>
-   Zero to Data Architect · v1.0.0<br>
+   Zero to Data Architect · v1.1.0 · 80 lessons · 20 modules<br>
    Progress and chat are saved on this device only — no account, no sync.<br>
    iPhone: Safari → Share → Add to Home Screen to install.
   </footer>
@@ -311,10 +318,13 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;lin
 <script src="content-a.js"></script>
 <script src="content-b.js"></script>
 <script src="content-c.js"></script>
+<script src="content-d.js"></script>
+<script src="content-e.js"></script>
 <script src="agent-kb.js"></script>
+<script src="agent-kb-adv.js"></script>
 <script>
 "use strict";
-const MODULES=[...(window.CONTENT_A||[]),...(window.CONTENT_B||[]),...(window.CONTENT_C||[])].sort((a,b)=>a.num-b.num);
+const MODULES=[...(window.CONTENT_A||[]),...(window.CONTENT_B||[]),...(window.CONTENT_C||[]),...(window.CONTENT_D||[]),...(window.CONTENT_E||[])].sort((a,b)=>a.num-b.num);
 const ALL_LESSONS=[]; MODULES.forEach(m=>m.lessons.forEach(l=>ALL_LESSONS.push({m,l})));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -398,10 +408,13 @@ function continueLearning(){
 function renderModules(){
  $("moduleList").innerHTML=MODULES.map(m=>{
   const done=m.lessons.filter(l=>S.done[l.id]).length;
-  return `<section class="module" id="mod-${m.id}">
+  const adv=m.num>=16;
+  const track=m.num===1?`<div class="track-head"><h3>Foundation — Modules 1–15</h3><p>Zero to solid: journey, gathering, storage, modelling, insert path, indexing, pipelines, roles.</p></div>`
+   :(m.num===16?`<div class="track-head"><h3>◆ Architect Level — Modules 16–20</h3><p>DB Architect depth: distributed systems, storage engines, modern platform, trade-off decisions, hard capstones. Foundation mudichitu inga vaanga.</p></div>`:"");
+  return track+`<section class="module${adv?" adv":""}" id="mod-${m.id}">
    <button class="mod-head" onclick="toggleModule('${m.id}')">
     <span class="mod-num">${m.num}</span>
-    <span class="mt"><b>${esc(m.title)}</b><span>${esc(m.tagline)}</span></span>
+    <span class="mt"><b>${esc(m.title)}${adv?'<span class="badge">Architect Level</span>':""}</b><span>${esc(m.tagline)}</span></span>
     <span class="mod-prog">${done}/${m.lessons.length} ${done===m.lessons.length?"✓":""}</span>
    </button>
    <div class="mod-body">${m.lessons.map(l=>`
@@ -456,7 +469,7 @@ function openLesson(id,scroll=true){
  $("lessonBox").innerHTML=`
  <button class="back" onclick="showView('home')">← All modules</button>
  <div class="lesson">
-  <div class="crumb">Module ${m.num} · ${esc(m.title)} · ${l.mins||8} min</div>
+  <div class="crumb">Module ${m.num} · ${esc(m.title)} · ${l.mins||8} min${m.num>=16?'<span class="badge">Architect Level</span>':""}</div>
   <h1>${esc(l.title)}</h1>
   <div class="goal"><b>Goal:</b> ${esc(l.goal)}</div>
   ${S.tanglish&&l.tanglish?`<div class="tang-note"><b>Tanglish-la:</b> ${esc(l.tanglish)}</div>`:""}
@@ -553,9 +566,9 @@ function renderChecklists(){
 function toggleCheck(k){if(S.checks[k])delete S.checks[k];else S.checks[k]=1;save();renderChecklists()}
 
 /* ---------- Ask the Architect ---------- */
-const KB=window.AGENT_KB||[],SCEN=window.AGENT_SCENARIOS||[];
+const KB=[...(window.AGENT_KB_ADV||[]),...(window.AGENT_KB||[])],SCEN=window.AGENT_SCENARIOS||[];
 let lastTopic=null,lastKind=null;
-const STARTERS=["Why is my insert slow?","When should I use NoSQL?","Explain indexing with a restaurant example","Design DB for a banking app","Design a real-time food delivery pipeline","DBA vs Data Engineer vs Data Architect — enna difference?","What is CDC?","Star schema na enna?"];
+const STARTERS=["Explain CAP theorem","Hot partition fix eppadi?","LSM tree vs B-tree — which for writes?","Why is my insert slow?","When should I use NoSQL?","Explain indexing with a restaurant example","Design DB for a banking app","Design a real-time food delivery pipeline","DBA vs Data Engineer vs Data Architect — enna difference?","What is CDC?","Star schema na enna?"];
 const FOLLOWUPS=["Explain simpler","Give SQL example","Give business example","What can go wrong?","Architect checklist"];
 function renderStarters(){
  $("starterChips").innerHTML=STARTERS.map(q=>`<button class="chip" onclick="askText(this.textContent)">${esc(q)}</button>`).join("");
