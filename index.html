@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to Data Architect</title>
+<meta name="description" content="Learn how data comes, is gathered, stored, organised and architected — from zero knowledge to Data Architect thinking.">
+<meta name="theme-color" content="#10151d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Data Architect">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#10151d;--surface:#18202c;--surface2:#1f2938;--surface3:#26334a;
+ --text:#eef2f7;--muted:#a7b3c4;--border:#2b3748;
+ --gold:#e0aa4e;--gold-soft:rgba(224,170,78,.14);
+ --teal:#3ec6b8;--teal-soft:rgba(62,198,184,.13);
+ --red:#f08a80;--red-soft:rgba(240,138,128,.13);
+ --green:#7bd88f;--green-soft:rgba(123,216,143,.13);
+ --code-bg:#0b0f16;--shadow:0 10px 30px rgba(0,0,0,.35);
+ --radius:16px;
+}
+html[data-theme="light"]{
+ --bg:#f3f5f8;--surface:#ffffff;--surface2:#eef2f7;--surface3:#e2e9f2;
+ --text:#16202e;--muted:#5b6b7f;--border:#dbe3ee;
+ --gold:#a9761a;--gold-soft:rgba(169,118,26,.12);
+ --teal:#0e7c72;--teal-soft:rgba(14,124,114,.10);
+ --red:#c0392b;--red-soft:rgba(192,57,43,.09);
+ --green:#1e7d3a;--green-soft:rgba(30,125,58,.10);
+ --code-bg:#16202e;--shadow:0 8px 24px rgba(22,32,46,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+input,textarea{font:inherit;color:var(--text)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 110px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.hbar{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;flex:0 0 38px;background:linear-gradient(145deg,#1d2a3f,#10151d);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:17px}
+html[data-theme="light"] .logo{background:linear-gradient(145deg,#24344d,#16202e)}
+.htitle{flex:1;min-width:0}
+.htitle b{display:block;font-size:15px;letter-spacing:.2px;line-height:1.2}
+.htitle span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.hbtn.on{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+/* hero */
+.hero{margin-top:18px;background:linear-gradient(150deg,var(--surface3),var(--surface));border:1px solid var(--border);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
+.hero .kicker{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-size:27px;line-height:1.2;margin:8px 0}
+.hero p{color:var(--muted);font-size:15px}
+.hero .tang{margin-top:10px;color:var(--teal);font-size:14px}
+.progress-row{display:flex;align-items:center;gap:14px;margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.ring{width:62px;height:62px;flex:0 0 62px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.progress-row .meta{flex:1;min-width:0}
+.progress-row .meta b{font-size:15px}
+.progress-row .meta span{display:block;color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--surface3);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .5s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),#c98f2e);color:#1a1405;font-weight:700;border-radius:12px;padding:12px 18px;font-size:15px;border:1px solid transparent}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#1f9c8f);color:#04211d}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border);font-weight:600}
+.btn:active{transform:scale(.98)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+/* flow */
+.section-title{font-size:19px;margin:28px 0 4px}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 14px 14px;overflow:hidden}
+.flow-track{position:relative;display:flex;gap:0;overflow-x:auto;padding:26px 2px 8px;scrollbar-width:none}
+.flow-track::-webkit-scrollbar{display:none}
+.flow-line{position:absolute;top:44px;left:30px;right:30px;height:2px;background:var(--border)}
+.flow-dot{position:absolute;top:39px;left:30px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--gold-soft);animation:travel 9s linear infinite;z-index:2}
+@keyframes travel{0%{left:30px}88%{left:calc(100% - 42px);opacity:1}96%{opacity:0}100%{left:30px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.flow-dot{animation:none}}
+.fnode{flex:1 0 86px;text-align:center;position:relative;z-index:1;padding:0 3px}
+.fnode .dot{width:38px;height:38px;margin:0 auto;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--teal)}
+.fnode.sel .dot{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.fnode b{display:block;font-size:12px;margin-top:7px;line-height:1.25}
+.fnode span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25}
+.flow-detail{margin-top:12px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.flow-detail b{color:var(--gold)}
+.flow-detail .tang{color:var(--teal);display:block;margin-top:6px;font-size:13.5px}
+/* search */
+.searchbox{display:flex;gap:10px;margin-top:22px}
+.searchbox input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 16px;font-size:15px;outline:none}
+.searchbox input:focus{border-color:var(--teal)}
+.results{margin-top:12px;display:grid;gap:10px}
+.result{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 16px;text-align:left;width:100%}
+.result b{font-size:15px}
+.result span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+/* modules */
+.module{background:var(--surface);border:1px solid var(--border);border-radius:20px;margin-bottom:14px;overflow:hidden}
+.mod-head{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:16px}
+.mod-num{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.mod-head .mt{flex:1;min-width:0}
+.mod-head .mt b{font-size:16.5px;display:block;line-height:1.3}
+.mod-head .mt span{color:var(--muted);font-size:13px;display:block}
+.mod-prog{font-size:12px;color:var(--teal);font-weight:700;white-space:nowrap}
+.mod-body{display:none;border-top:1px solid var(--border);padding:8px 10px 12px}
+.module.open .mod-body{display:block}
+.lesson-row{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 10px;border-radius:12px}
+.lesson-row:active{background:var(--surface2)}
+.lesson-row .tick{width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent}
+.lesson-row.done .tick{background:var(--teal);border-color:var(--teal);color:#04211d;font-weight:800}
+.lesson-row .lt{flex:1;min-width:0}
+.lesson-row .lt b{font-size:15px;display:block;line-height:1.35}
+.lesson-row .lt span{color:var(--muted);font-size:12.5px}
+.lesson-row .mins{color:var(--muted);font-size:12px;white-space:nowrap}
+/* lesson view */
+.back{margin:16px 0 4px;color:var(--teal);font-weight:700;font-size:14.5px;padding:6px 0}
+.crumb{color:var(--muted);font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.lesson h1{font-size:25px;line-height:1.25;margin:6px 0 12px}
+.goal{background:var(--teal-soft);border:1px solid var(--teal);border-radius:14px;padding:13px 16px;font-size:15px}
+.goal b{color:var(--teal)}
+.tang-note{background:var(--gold-soft);border:1px dashed var(--gold);border-radius:14px;padding:11px 16px;margin-top:12px;font-size:14.5px}
+.tang-note b{color:var(--gold)}
+.lesson .body{margin-top:18px;font-size:16px}
+.lesson .body p{margin-bottom:13px}
+.lesson .body h3{font-size:18px;margin:22px 0 8px;color:var(--gold)}
+.lesson .body ul{margin:0 0 14px 20px}
+.lesson .body li{margin-bottom:7px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:16px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card.example{border-left:4px solid var(--teal)}
+.card.mistakes{border-left:4px solid var(--red)}
+.card.architect{border-left:4px solid var(--gold);background:linear-gradient(150deg,var(--gold-soft),var(--surface))}
+.card ul{margin-left:19px}
+.card li{margin-bottom:6px;font-size:15px}
+.card p{font-size:15px}
+.tbl-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--border);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--surface)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;min-width:110px}
+th{background:var(--surface2);color:var(--gold);font-size:12.5px;letter-spacing:.3px}
+tr:last-child td{border-bottom:none}
+.code-wrap{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--border);max-width:100%}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);padding:8px 14px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.6px}
+.copy-btn{color:var(--teal);font-weight:700;font-size:12.5px;padding:4px 8px}
+pre{max-width:100%;background:var(--code-bg);color:#d7e3f2;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* quiz */
+.quiz-q{margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:15px 16px}
+.quiz-q b.q{font-size:15.5px;display:block;margin-bottom:11px}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:11px 14px;margin-bottom:8px;font-size:14.5px}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt:disabled{opacity:.85}
+.why{display:none;font-size:14px;margin-top:9px;color:var(--muted)}
+.why.show{display:block}
+.why b{color:var(--teal)}
+.lesson-nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.lesson-nav .btn{flex:1;justify-content:center;min-width:140px}
+/* ask */
+.ask-hero{margin-top:18px;background:linear-gradient(150deg,var(--surface3),var(--surface));border:1px solid var(--border);border-radius:20px;padding:20px}
+.ask-hero h1{font-size:23px;margin-bottom:6px}
+.ask-hero p{color:var(--muted);font-size:14.5px}
+.ask-hero .tang{color:var(--teal);margin-top:8px;font-size:14px}
+.chat{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.msg{border-radius:18px;padding:15px 17px;font-size:15px;max-width:100%;min-width:0;overflow-wrap:break-word}
+.msg.user{background:var(--teal-soft);border:1px solid var(--teal);justify-self:end;max-width:88%}
+.msg.agent{background:var(--surface);border:1px solid var(--border)}
+.msg.agent h4{font-size:15.5px;color:var(--gold);margin:14px 0 6px}
+.msg.agent h4:first-child{margin-top:0}
+.msg.agent p{margin-bottom:9px}
+.msg.agent ul,.msg.agent ol{margin:0 0 10px 20px}
+.msg.agent li{margin-bottom:6px}
+.msg .tang{color:var(--teal)}
+.msg .rel{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;text-align:left}
+.chip:active{border-color:var(--teal);color:var(--teal)}
+.chip.rel-chip{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ask-bar{position:fixed;left:0;right:0;bottom:64px;z-index:40;background:var(--bg);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.ask-bar .inner{max-width:880px;margin:0 auto;display:flex;gap:10px}
+.ask-bar textarea{flex:1;min-width:0;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 15px;font-size:15px;resize:none;outline:none;max-height:110px}
+.ask-bar textarea:focus{border-color:var(--teal)}
+.ask-send{background:linear-gradient(135deg,var(--teal),#1f9c8f);color:#04211d;font-weight:800;border-radius:14px;padding:0 20px;font-size:15px}
+.msg-tools{display:flex;gap:14px;margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.msg-tools button{color:var(--muted);font-size:12.5px;font-weight:700}
+.typing{display:flex;gap:5px;padding:6px 2px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+/* checklists */
+.check-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:14px}
+.check-card h3{font-size:17px}
+.check-card p{color:var(--muted);font-size:13.5px;margin:4px 0 12px}
+.check-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 8px;border-radius:11px;font-size:15px}
+.check-item .box{width:24px;height:24px;flex:0 0 24px;border-radius:7px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;color:transparent;font-size:14px;margin-top:1px}
+.check-item.on .box{background:var(--teal);border-color:var(--teal);color:#04211d;font-weight:800}
+.check-item.on span{color:var(--muted);text-decoration:line-through}
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .inner{max-width:880px;margin:0 auto;display:flex}
+nav.bottom button{flex:1;padding:9px 4px 8px;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.bottom button .ic{font-size:19px;line-height:1}
+nav.bottom button.on{color:var(--gold)}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:34px;line-height:1.7}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--teal);color:var(--text);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:480px){.hero h1{font-size:24px}.htitle span{display:none}.hbtn{padding:7px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hbar">
+  <div class="logo">◈</div>
+  <div class="htitle"><b>Zero to Data Architect</b><span>Data eppadi varudhu, eppadi architect pannuradhu</span></div>
+  <button class="hbtn" id="tangBtn" onclick="toggleTanglish()">Tanglish</button>
+  <button class="hbtn" id="themeBtn" onclick="cycleTheme()">System</button>
+ </div>
+</header>
+
+<div class="wrap">
+ <!-- HOME -->
+ <main id="view-home">
+  <section class="hero">
+   <div class="kicker">Zero knowledge → Data Architect</div>
+   <h1>How data comes, how it is stored, how it is architected.</h1>
+   <p>One guided path: business event → data gathering → storage → organisation → indexing → pipelines → governance → cloud architecture → real design capstones. Simple English, real business examples, quizzes in every lesson.</p>
+   <p class="tang" data-tang>Zero-la irundhu start pannunga. Ovvoru lesson-um mudichitu quiz answer pannunga — kadaisila architect maadhiri yosikka varum.</p>
+   <div class="hero-actions">
+    <button class="btn" id="continueBtn" onclick="continueLearning()">Start Module 1 →</button>
+    <button class="btn teal" onclick="showView('ask')">Ask the Architect</button>
+   </div>
+  </section>
+
+  <div class="progress-row">
+   <div class="ring">
+    <svg width="62" height="62"><circle cx="31" cy="31" r="26" fill="none" stroke="var(--surface3)" stroke-width="7"/><circle id="ringArc" cx="31" cy="31" r="26" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg>
+    <b id="ringPct">0%</b>
+   </div>
+   <div class="meta">
+    <b id="progTitle">Your path</b>
+    <span id="progMeta">Loading lessons…</span>
+    <div class="bar"><i id="progBar" style="width:0%"></i></div>
+   </div>
+  </div>
+
+  <h2 class="section-title">The data journey</h2>
+  <p class="section-sub">Tap each stage. This one picture is the whole subject — every module zooms into one stage.</p>
+  <div class="flow-card">
+   <div class="flow-track" id="flowTrack"><div class="flow-line"></div><div class="flow-dot"></div></div>
+   <div class="flow-detail" id="flowDetail"></div>
+  </div>
+
+  <div class="searchbox">
+   <input id="searchInput" type="search" placeholder="Search any topic — indexing, CDC, star schema…" oninput="doSearch(this.value)">
+  </div>
+  <div class="results" id="searchResults"></div>
+
+  <h2 class="section-title">15 modules, one path</h2>
+  <p class="section-sub">Go in order the first time. Later, jump to any module for revision.</p>
+  <div id="moduleList"></div>
+
+  <footer>
+   Zero to Data Architect · v1.0.0<br>
+   Progress and chat are saved on this device only — no account, no sync.<br>
+   iPhone: Safari → Share → Add to Home Screen to install.
+  </footer>
+ </main>
+
+ <!-- LESSON -->
+ <main id="view-lesson" class="hidden"><div id="lessonBox"></div></main>
+
+ <!-- ASK -->
+ <main id="view-ask" class="hidden">
+  <section class="ask-hero">
+   <h1>Ask the Architect</h1>
+   <p>Ask any database or data question. You get a full explanation: simple answer, step-by-step, business example, SQL where useful, mistakes, architect checklist, and the lessons to read next.</p>
+   <p class="tang" data-tang>Edhu venumnaalum kelunga — “insert yen slow?”, “banking app-ku DB design pannu” — full-a explain pannum.</p>
+   <p style="margin-top:10px;font-size:12.5px">Built-in knowledge engine — works offline, no live AI server. If a question is outside its knowledge, it will say so plainly and show the closest topics.</p>
+   <div class="chips" id="starterChips"></div>
+  </section>
+  <div class="chat" id="chatBox"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:14px">
+   <button class="hbtn" onclick="clearChat()">Clear chat</button>
+  </div>
+  <div style="height:90px"></div>
+ </main>
+
+ <!-- CHECKLISTS -->
+ <main id="view-check" class="hidden">
+  <h2 class="section-title" style="margin-top:20px">Architect checklists</h2>
+  <p class="section-sub">Use these before you insert, design, or launch. Ticks are saved on this device.</p>
+  <div id="checkList"></div>
+ </main>
+</div>
+
+<div class="ask-bar hidden" id="askBar">
+ <div class="inner">
+  <textarea id="askInput" rows="1" placeholder="Ask anything — Why is my insert slow?" onkeydown="askKey(event)"></textarea>
+  <button class="ask-send" onclick="sendAsk()">Ask</button>
+ </div>
+</div>
+
+<nav class="bottom"><div class="inner">
+ <button id="nav-home" class="on" onclick="showView('home')"><span class="ic">◈</span>Path</button>
+ <button id="nav-ask" onclick="showView('ask')"><span class="ic">✦</span>Ask Architect</button>
+ <button id="nav-check" onclick="showView('check')"><span class="ic">✓</span>Checklists</button>
+ <button onclick="focusSearch()"><span class="ic">⌕</span>Search</button>
+</div></nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="content-a.js"></script>
+<script src="content-b.js"></script>
+<script src="content-c.js"></script>
+<script src="agent-kb.js"></script>
+<script>
+"use strict";
+const MODULES=[...(window.CONTENT_A||[]),...(window.CONTENT_B||[]),...(window.CONTENT_C||[])].sort((a,b)=>a.num-b.num);
+const ALL_LESSONS=[]; MODULES.forEach(m=>m.lessons.forEach(l=>ALL_LESSONS.push({m,l})));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- state ---------- */
+let S;
+try{S=JSON.parse(localStorage.getItem("zda_v1")||"{}")}catch(e){S={}}
+S.done=S.done||{};S.quiz=S.quiz||{};S.checks=S.checks||{};S.chat=S.chat||[];
+if(S.tanglish===undefined)S.tanglish=true;
+S.theme=S.theme||"system";
+function save(){try{localStorage.setItem("zda_v1",JSON.stringify(S))}catch(e){}}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+
+/* ---------- theme ---------- */
+function applyTheme(){
+ let t=S.theme;
+ if(t==="system")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+ document.documentElement.setAttribute("data-theme",t);
+ $("themeBtn").textContent=S.theme==="system"?"System":(S.theme==="dark"?"Dark":"Light");
+ const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=t==="dark"?"#10151d":"#f3f5f8";
+}
+function cycleTheme(){S.theme=S.theme==="system"?"dark":(S.theme==="dark"?"light":"system");save();applyTheme()}
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
+
+/* ---------- tanglish ---------- */
+function applyTanglish(){
+ $("tangBtn").classList.toggle("on",!!S.tanglish);
+ document.querySelectorAll("[data-tang]").forEach(e=>e.style.display=S.tanglish?"":"none");
+}
+function toggleTanglish(){S.tanglish=!S.tanglish;save();applyTanglish();if(currentLesson)openLesson(currentLesson,false)}
+
+/* ---------- views ---------- */
+let currentView="home",currentLesson=null;
+function showView(v){
+ currentView=v;
+ ["home","lesson","ask","check"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
+ $("askBar").classList.toggle("hidden",v!=="ask");
+ ["home","ask","check"].forEach(x=>$("nav-"+x).classList.toggle("on",x===v||(v==="lesson"&&x==="home")));
+ window.scrollTo({top:0});
+ if(v==="ask")setTimeout(()=>$("askInput").focus(),80);
+}
+function focusSearch(){showView("home");setTimeout(()=>{$("searchInput").focus();$("searchInput").scrollIntoView({behavior:"smooth",block:"center"})},60)}
+
+/* ---------- flow ---------- */
+const FLOW=[
+ {ic:"⚑",t:"Business event",s:"order, payment",d:"<b>Business event.</b> Something real happens: a customer books a token, pays a bill, transfers money. Data is born as a record of this event — nothing exists before the business acts.",tang:"Mudhal-la business-la oru vishayam nadakkum. Adha record pandradhu dhaan data."},
+ {ic:"▣",t:"Source",s:"app, API, sensor",d:"<b>Source.</b> The app, website, POS machine, sensor or partner API that captures the event. Source quality decides everything downstream — garbage captured here stays garbage.",tang:"App illa machine dhaan event-a capture pannum. Inga thappu na ellame thappu."},
+ {ic:"⇥",t:"Gather",s:"batch / streaming",d:"<b>Gather (ingestion).</b> Data is moved in — in batches every hour, or streaming in seconds, or CDC reading the database log. First it lands raw, unchanged, so you can always replay.",tang:"Data-va ulla kondu varradhu. Raw-a vechutta, eppo venumnaalum marupadiyum process pannalam."},
+ {ic:"▤",t:"Store",s:"DB, lake, cache",d:"<b>Store.</b> The right home for the job: relational DB for transactions, object storage/lake for raw history, warehouse for analysis, cache for speed. Choosing wrong here costs money every day.",tang:"Ovvoru velai-kum ovvoru storage. Transaction-ku DB, analysis-ku warehouse."},
+ {ic:"⬡",t:"Organise",s:"model, index",d:"<b>Organise.</b> Tables, keys, relationships, indexes, partitions. Organisation is what makes data findable in milliseconds instead of scanning crores of rows.",tang:"Table, key, index — idhu dhaan data-va seekiram kandupudikka help pannum."},
+ {ic:"◉",t:"Serve",s:"API, report, ML",d:"<b>Serve.</b> Apps read through APIs, managers read dashboards, ML models read features. Same data, different shapes and speeds for different consumers.",tang:"App-kum report-kum ore data, aana vera vera shape-la koduppom."},
+ {ic:"◆",t:"Decision",s:"value, money",d:"<b>Decision.</b> The point of it all: seat the next customer, approve the loan, stock the right item. If no decision improves, the pipeline is decoration.",tang:"Kadaisila oru nalla decision dhaan mukkiyam. Illana data waste."}
+];
+function renderFlow(){
+ $("flowTrack").insertAdjacentHTML("beforeend",FLOW.map((f,i)=>
+  `<button class="fnode${i===0?" sel":""}" onclick="flowSel(${i})"><span class="dot">${f.ic}</span><b>${f.t}</b><span>${f.s}</span></button>`).join(""));
+ flowSel(0);
+}
+function flowSel(i){
+ document.querySelectorAll(".fnode").forEach((e,j)=>e.classList.toggle("sel",i===j));
+ $("flowDetail").innerHTML=FLOW[i].d+(S.tanglish?`<span class="tang">${esc(FLOW[i].tang)}</span>`:"");
+}
+
+/* ---------- home / progress ---------- */
+function quizStats(){let c=0,t=0;Object.values(S.quiz).forEach(q=>{t++;if(q.correct)c++});return{c,t}}
+function renderProgress(){
+ const total=ALL_LESSONS.length,done=ALL_LESSONS.filter(x=>S.done[x.l.id]).length;
+ const pct=total?Math.round(done/total*100):0,qs=quizStats();
+ $("ringPct").textContent=pct+"%";
+ $("ringArc").style.strokeDashoffset=(163.4*(1-pct/100)).toFixed(1);
+ $("progBar").style.width=pct+"%";
+ $("progTitle").textContent=done===0?"Your path — start Module 1":(done===total?"Path complete — architect thinking unlocked":"Keep going — "+done+" of "+total+" lessons done");
+ $("progMeta").textContent=total+" lessons · "+MODULES.length+" modules"+(qs.t?(" · quiz "+qs.c+"/"+qs.t+" correct"):" · quiz in every lesson");
+ const next=ALL_LESSONS.find(x=>!S.done[x.l.id]);
+ $("continueBtn").textContent=done===0?"Start Module 1 →":(next?("Continue: "+next.l.title+" →"):"Revise from Module 1 →");
+}
+function continueLearning(){
+ const next=ALL_LESSONS.find(x=>!S.done[x.l.id])||ALL_LESSONS[0];
+ if(next)openLesson(next.l.id);
+}
+function renderModules(){
+ $("moduleList").innerHTML=MODULES.map(m=>{
+  const done=m.lessons.filter(l=>S.done[l.id]).length;
+  return `<section class="module" id="mod-${m.id}">
+   <button class="mod-head" onclick="toggleModule('${m.id}')">
+    <span class="mod-num">${m.num}</span>
+    <span class="mt"><b>${esc(m.title)}</b><span>${esc(m.tagline)}</span></span>
+    <span class="mod-prog">${done}/${m.lessons.length} ${done===m.lessons.length?"✓":""}</span>
+   </button>
+   <div class="mod-body">${m.lessons.map(l=>`
+    <button class="lesson-row${S.done[l.id]?" done":""}" onclick="openLesson('${l.id}')">
+     <span class="tick">✓</span>
+     <span class="lt"><b>${esc(l.title)}</b><span>${esc(l.goal)}</span></span>
+     <span class="mins">${l.mins||8} min</span>
+    </button>`).join("")}
+   </div></section>`;
+ }).join("");
+}
+function toggleModule(id){$("mod-"+id).classList.toggle("open")}
+function openModule(id){showView("home");const el=$("mod-"+id);if(el){el.classList.add("open");setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),60)}}
+
+/* ---------- search ---------- */
+function doSearch(q){
+ q=q.trim().toLowerCase();const box=$("searchResults");
+ if(q.length<2){box.innerHTML="";return}
+ const hits=ALL_LESSONS.filter(({m,l})=>(m.title+" "+l.title+" "+l.goal+" "+(l.body||[]).join(" ")).toLowerCase().includes(q)).slice(0,12);
+ box.innerHTML=hits.length?hits.map(({m,l})=>`<button class="result" onclick="openLesson('${l.id}')"><b>${esc(l.title)}</b><span>Module ${m.num} · ${esc(m.title)}</span></button>`).join("")
+  :`<div class="result"><b>No lesson matches “${esc(q)}”</b><span>Try Ask the Architect — it may know this topic.</span></div>`;
+}
+
+/* ---------- lesson ---------- */
+function bodyHTML(body){
+ let html="",inList=false;
+ (body||[]).forEach(line=>{
+  if(line.startsWith("## ")){if(inList){html+="</ul>";inList=false}html+=`<h3>${esc(line.slice(3))}</h3>`}
+  else if(line.startsWith("- ")){if(!inList){html+="<ul>";inList=true}html+=`<li>${esc(line.slice(2))}</li>`}
+  else{if(inList){html+="</ul>";inList=false}html+=`<p>${esc(line)}</p>`}
+ });
+ if(inList)html+="</ul>";
+ return html;
+}
+function tableHTML(t){
+ if(!t||!t.head)return"";
+ return `<div class="tbl-wrap"><table><thead><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
+ <tbody>${(t.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function codeHTML(code,label){
+ if(!code)return"";
+ return `<div class="code-wrap"><div class="code-head"><span>${esc(label||"SQL")}</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre>${esc(code)}</pre></div>`;
+}
+function copyCode(btn){
+ const txt=btn.closest(".code-wrap").querySelector("pre").textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied ✓")).catch(()=>toast("Copy not available here"));
+}
+function openLesson(id,scroll=true){
+ const idx=ALL_LESSONS.findIndex(x=>x.l.id===id);if(idx<0)return;
+ const {m,l}=ALL_LESSONS[idx];currentLesson=id;S.last=id;save();
+ const prev=ALL_LESSONS[idx-1],next=ALL_LESSONS[idx+1];
+ $("lessonBox").innerHTML=`
+ <button class="back" onclick="showView('home')">← All modules</button>
+ <div class="lesson">
+  <div class="crumb">Module ${m.num} · ${esc(m.title)} · ${l.mins||8} min</div>
+  <h1>${esc(l.title)}</h1>
+  <div class="goal"><b>Goal:</b> ${esc(l.goal)}</div>
+  ${S.tanglish&&l.tanglish?`<div class="tang-note"><b>Tanglish-la:</b> ${esc(l.tanglish)}</div>`:""}
+  <div class="body">${bodyHTML(l.body)}</div>
+  ${tableHTML(l.table)}
+  ${codeHTML(l.code,"SQL EXAMPLE")}
+  ${l.example?`<div class="card example"><h3>Real example</h3><p>${esc(l.example)}</p></div>`:""}
+  ${(l.mistakes&&l.mistakes.length)?`<div class="card mistakes"><h3>Common mistakes</h3><ul>${l.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  ${l.architect?`<div class="card architect"><h3>Architect thinking</h3><p>${esc(l.architect)}</p></div>`:""}
+  <div class="card"><h3>Check yourself</h3><div id="quizBox">${(l.quiz||[]).map((q,qi)=>quizHTML(l,q,qi)).join("")}</div></div>
+  <div class="lesson-nav">
+   ${prev?`<button class="btn ghost" onclick="openLesson('${prev.l.id}')">← Previous</button>`:""}
+   <button class="btn ${S.done[l.id]?"ghost":""}" id="doneBtn" onclick="toggleDone('${l.id}')">${S.done[l.id]?"✓ Completed — tap to undo":"Mark lesson complete ✓"}</button>
+   ${next?`<button class="btn teal" onclick="openLesson('${next.l.id}')">Next lesson →</button>`:`<button class="btn teal" onclick="showView('ask')">Ask the Architect →</button>`}
+  </div>
+ </div>`;
+ showView("lesson");
+}
+function quizHTML(l,q,qi){
+ const key=l.id+"-"+qi,saved=S.quiz[key];
+ return `<div class="quiz-q" id="qq-${key}"><b class="q">${qi+1}. ${esc(q.q)}</b>
+ ${q.options.map((o,oi)=>{
+   let cls="opt";
+   if(saved){if(oi===q.answer)cls+=" correct";else if(oi===saved.picked)cls+=" wrong"}
+   return `<button class="${cls}" ${saved?"disabled":""} onclick="answerQuiz('${l.id}',${qi},${oi})">${esc(o)}</button>`;
+ }).join("")}
+ <div class="why${saved?" show":""}"><b>${saved?(saved.correct?"Correct ✓":"Not quite."):""}</b> ${esc(q.why)}</div></div>`;
+}
+function answerQuiz(lid,qi,picked){
+ const found=ALL_LESSONS.find(x=>x.l.id===lid);if(!found)return;
+ const q=found.l.quiz[qi],key=lid+"-"+qi;
+ S.quiz[key]={picked,correct:picked===q.answer};save();
+ $("qq-"+key).outerHTML=quizHTML(found.l,q,qi);
+ renderProgress();
+}
+function toggleDone(id){
+ if(S.done[id])delete S.done[id];else{S.done[id]=Date.now();toast("Lesson complete ✓")}
+ save();renderProgress();renderModules();openLesson(id,false);
+}
+
+/* ---------- checklists ---------- */
+const CHECKLISTS=[
+ {id:"insert",title:"Before you INSERT",sub:"Module 6 — run this before any important write.",items:[
+  "Primary key decided — natural or surrogate? Unique and never reused?",
+  "NOT NULL on every column that must always have a value",
+  "Foreign keys to parent tables — no orphan rows possible",
+  "CHECK constraints for valid ranges (amount > 0, status in list)",
+  "UNIQUE constraint where business says duplicate is impossible",
+  "Defaults set for status, created_at, version columns",
+  "Idempotency key for retries — same request twice = one row",
+  "Indexes reviewed: needed for reads, not so many that writes crawl",
+  "Transaction boundary clear — all-or-nothing steps grouped",
+  "Audit columns: who, when, source system"]},
+ {id:"schema",title:"Schema design steps",sub:"Module 4 — from business words to tables.",items:[
+  "List business events and questions the data must answer",
+  "Identify entities (nouns) and relationships (verbs) with cardinality",
+  "Choose primary keys; mark foreign keys",
+  "Normalise to 3NF for transaction tables — one fact, one place",
+  "Decide where denormalisation is worth it, and document why",
+  "Data types tight: money as DECIMAL, time with timezone, no FLOAT for money",
+  "Naming consistent: singular/plural, snake_case, same word everywhere",
+  "History need decided: SCD type, audit table, or event log",
+  "Growth estimated: rows/day, retention, partition key if huge",
+  "Review with one real query per screen/report before building"]},
+ {id:"review",title:"Architecture review",sub:"Module 15 — questions an architect asks in review.",items:[
+  "What business decision does this data improve, and how fast must it be?",
+  "Source of truth named for every entity — exactly one",
+  "Ingestion: batch or streaming, and why? Late/duplicate handling?",
+  "Storage choice justified vs the simpler alternative",
+  "Model: keys, normalisation level, history strategy documented",
+  "Access patterns listed; indexes match them; write cost accepted",
+  "Scale math done: rows, GB/day, peak writes/sec, read pattern",
+  "Failure plan: replication, backup, PITR tested, RPO/RTO numbers",
+  "Security: PII classified, encryption, RBAC, audit trail",
+  "Cost estimated per month, including egress and idle compute",
+  "Data quality checks and alerts — who gets paged, what breaks first",
+  "Ownership: who runs it daily (DBA / DE), who evolves it (architect)"]},
+ {id:"prod",title:"Production readiness",sub:"Modules 9–11 — before real users touch it.",items:[
+  "Backups running AND a restore actually tested",
+  "Monitoring: lag, failed jobs, slow queries, disk growth alerts",
+  "Schema change process: migration script, rollback plan",
+  "Backfill plan for reprocessing history safely",
+  "Access reviewed: least privilege, no shared admin accounts",
+  "PII masked in non-production copies",
+  "Runbook: top 5 failures and exact fix steps",
+  "Capacity headroom: what happens at 3× current load"]}
+];
+function renderChecklists(){
+ $("checkList").innerHTML=CHECKLISTS.map(c=>`
+  <section class="check-card"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
+  ${c.items.map((it,i)=>{const k=c.id+"-"+i;return `<button class="check-item${S.checks[k]?" on":""}" onclick="toggleCheck('${k}')"><span class="box">✓</span><span>${esc(it)}</span></button>`}).join("")}
+  </section>`).join("");
+}
+function toggleCheck(k){if(S.checks[k])delete S.checks[k];else S.checks[k]=1;save();renderChecklists()}
+
+/* ---------- Ask the Architect ---------- */
+const KB=window.AGENT_KB||[],SCEN=window.AGENT_SCENARIOS||[];
+let lastTopic=null,lastKind=null;
+const STARTERS=["Why is my insert slow?","When should I use NoSQL?","Explain indexing with a restaurant example","Design DB for a banking app","Design a real-time food delivery pipeline","DBA vs Data Engineer vs Data Architect — enna difference?","What is CDC?","Star schema na enna?"];
+const FOLLOWUPS=["Explain simpler","Give SQL example","Give business example","What can go wrong?","Architect checklist"];
+function renderStarters(){
+ $("starterChips").innerHTML=STARTERS.map(q=>`<button class="chip" onclick="askText(this.textContent)">${esc(q)}</button>`).join("");
+}
+function askKey(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAsk()}}
+function sendAsk(){const v=$("askInput").value.trim();if(!v)return;$("askInput").value="";askText(v)}
+function askText(q){
+ showView("ask");
+ pushMsg("user",esc(q));
+ const typing=document.createElement("div");typing.className="msg agent";typing.id="typing";
+ typing.innerHTML='<div class="typing"><i></i><i></i><i></i></div>';
+ $("chatBox").appendChild(typing);typing.scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>{
+  typing.remove();
+  const ans=answerQuestion(q);
+  pushMsg("agent",ans.html,ans);
+ },650);
+}
+function pushMsg(role,html,ans){
+ const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;
+ if(role==="agent"){
+  d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="copyAnswer(this)">Copy answer</button></div>
+   <div class="chips">${FOLLOWUPS.map(f=>`<button class="chip" onclick="askText('${f}')">${f}</button>`).join("")}</div>`);
+ }
+ $("chatBox").appendChild(d);
+ S.chat.push({role,html});if(S.chat.length>60)S.chat=S.chat.slice(-60);save();
+ d.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function copyAnswer(btn){
+ const txt=btn.closest(".msg").innerText.replace(/Copy answer[\s\S]*$/,"").trim();
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Answer copied ✓")).catch(()=>toast("Copy not available here"));
+}
+function clearChat(){S.chat=[];save();$("chatBox").innerHTML="";lastTopic=null;toast("Chat cleared")}
+function restoreChat(){
+ S.chat.forEach(m=>{
+  const d=document.createElement("div");d.className="msg "+m.role;d.innerHTML=m.html;
+  if(m.role==="agent")d.insertAdjacentHTML("beforeend",`<div class="msg-tools"><button onclick="copyAnswer(this)">Copy answer</button></div>`);
+  $("chatBox").appendChild(d);
+ });
+}
+function relHTML(lessons){
+ if(!lessons||!lessons.length)return"";
+ const chips=lessons.map(id=>{const m=MODULES.find(x=>x.id===id);return m?`<button class="chip rel-chip" onclick="openModule('${id}')">Module ${m.num}: ${esc(m.title)}</button>`:""}).join("");
+ return chips?`<h4>Read next in the path</h4><div class="rel">${chips}</div>`:"";
+}
+function topicHTML(t,angle){
+ let h=`<h4>${esc(t.title)}</h4><p>${esc(t.simple)}</p>`;
+ if(S.tanglish&&t.tanglish)h+=`<p class="tang">${esc(t.tanglish)}</p>`;
+ if(angle==="simple")return h+relHTML(t.lessons);
+ if(angle==="sql")return h+(t.sql?codeHTML(t.sql,"SQL EXAMPLE"):`<p>No single SQL fits this topic — see the steps below.</p>`)+stepsHTML(t)+relHTML(t.lessons);
+ if(angle==="example")return h+`<h4>Business example</h4><p>${esc(t.example)}</p>`+relHTML(t.lessons);
+ if(angle==="mistakes")return h+`<h4>What can go wrong</h4><ul>${(t.mistakes||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`+relHTML(t.lessons);
+ if(angle==="checklist")return h+`<h4>Architect checklist</h4><ul>${(t.checklist||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`+relHTML(t.lessons);
+ h+=stepsHTML(t);
+ if(t.example)h+=`<h4>Business example</h4><p>${esc(t.example)}</p>`;
+ if(t.sql)h+=codeHTML(t.sql,"SQL EXAMPLE");
+ if(t.mistakes&&t.mistakes.length)h+=`<h4>Common mistakes</h4><ul>${t.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(t.checklist&&t.checklist.length)h+=`<h4>Architect checklist</h4><ul>${t.checklist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ return h+relHTML(t.lessons);
+}
+function stepsHTML(t){
+ return (t.steps&&t.steps.length)?`<h4>Step by step — how it works</h4><ol>${t.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"";
+}
+function scenarioHTML(s,angle){
+ let h=`<h4>${esc(s.title)}</h4><p>${esc(s.simple)}</p>`;
+ if(S.tanglish&&s.tanglish)h+=`<p class="tang">${esc(s.tanglish)}</p>`;
+ if(angle==="simple")return h+relHTML(s.lessons);
+ if(angle==="sql")return h+(s.sql?codeHTML(s.sql,"SQL EXAMPLE"):"")+relHTML(s.lessons);
+ if(angle==="checklist")return h+`<h4>Architect checklist</h4><ul>${(s.checklist||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`+relHTML(s.lessons);
+ const rows=[["1 · Sources — data enga irundhu varudhu",s.sources],["2 · Ingestion — eppadi gather pannuvom",s.ingestion],
+  ["3 · Storage — enga store pannuvom",s.storage],["4 · Data model — tables & keys",s.model],
+  ["5 · Indexes — seekiram kandupudikka",s.indexes],["6 · Pipeline — clean, transform, serve",s.pipeline],
+  ["7 · Security & governance",s.security],["8 · Scale & reliability",s.scale],["9 · Roles — yaar enna seivanga",s.roles]];
+ h+=rows.filter(r=>r[1]).map(r=>`<h4>${esc(r[0])}</h4><p>${esc(r[1])}</p>`).join("");
+ if(s.sql)h+=codeHTML(s.sql,"SQL EXAMPLE");
+ if(s.checklist&&s.checklist.length)h+=`<h4>Architect checklist</h4><ul>${s.checklist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ return h+relHTML(s.lessons);
+}
+function scoreKeys(q,keys){
+ let sc=0;const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>2);
+ (keys||[]).forEach(k=>{
+  const key=k.toLowerCase();
+  if(q.includes(key))sc+=key.includes(" ")?6:4;
+  else key.split(/[^a-z0-9]+/).forEach(w=>{if(w.length>3&&words.includes(w))sc+=1});
+ });
+ return sc;
+}
+function answerQuestion(raw){
+ const q=raw.toLowerCase().trim();
+ const angleMap={"explain simpler":"simple","give sql example":"sql","give business example":"example","what can go wrong?":"mistakes","architect checklist":"checklist"};
+ if(angleMap[q]&&lastTopic){
+  return{html:lastKind==="scenario"?scenarioHTML(lastTopic,angleMap[q]):topicHTML(lastTopic,angleMap[q])};
+ }
+ const designIntent=/\b(design|build|architecture|architect|create|system for|app for)\b/.test(q);
+ let best=null,bestScore=0,bestKind=null;
+ SCEN.forEach(s=>{let sc=scoreKeys(q,s.keys)+(designIntent?3:0);if(sc>bestScore){bestScore=sc;best=s;bestKind="scenario"}});
+ KB.forEach(t=>{let sc=scoreKeys(q,t.keys);if(sc>bestScore){bestScore=sc;best=t;bestKind="topic"}});
+ if(best&&bestScore>=4){
+  lastTopic=best;lastKind=bestKind;
+  return{html:bestKind==="scenario"?scenarioHTML(best):topicHTML(best)};
+ }
+ /* lesson search fallback */
+ const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>3);
+ const hits=ALL_LESSONS.map(({m,l})=>{
+  const hay=(l.title+" "+l.goal+" "+(l.body||[]).join(" ")).toLowerCase();
+  return{m,l,sc:words.filter(w=>hay.includes(w)).length};
+ }).filter(x=>x.sc>=2).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ let h=`<h4>Indha kelvi enakku exact-a theriyala</h4>
+ <p>Honest answer: this exact question is outside my built-in knowledge, so I will not invent a confident wrong answer. ${hits.length?"These lessons are closest to your question:":"Try one of these — I know them deeply:"}</p>`;
+ if(hits.length)h+=`<div class="rel">${hits.map(x=>`<button class="chip rel-chip" onclick="openLesson('${x.l.id}')">${esc(x.l.title)} (Module ${x.m.num})</button>`).join("")}</div>`;
+ h+=`<div class="chips">${STARTERS.slice(0,5).map(s=>`<button class="chip" onclick="askText(this.textContent)">${esc(s)}</button>`).join("")}</div>`;
+ return{html:h};
+}
+
+/* ---------- init ---------- */
+applyTheme();applyTanglish();renderFlow();renderModules();renderProgress();renderChecklists();renderStarters();restoreChat();
+const firstOpen=MODULES.find(m=>m.lessons.some(l=>!S.done[l.id]))||MODULES[0];
+if(firstOpen&&$("mod-"+firstOpen.id))$("mod-"+firstOpen.id).classList.add("open");
+/* deep links: #ask, #check, #lesson=m6l1, #theme=light|dark */
+(function(){
+ const h=location.hash.replace("#","");
+ const t=h.match(/theme=(light|dark)/);if(t){S.theme=t[1];applyTheme()}
+ if(h.includes("ask"))showView("ask");
+ else if(h.includes("check"))showView("check");
+ const lm=h.match(/lesson=([a-z0-9]+)/);if(lm)openLesson(lm[1]);
+ const am=h.match(/askq=([^&]+)/);if(am)setTimeout(()=>askText(decodeURIComponent(am[1])),300);
+})();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
